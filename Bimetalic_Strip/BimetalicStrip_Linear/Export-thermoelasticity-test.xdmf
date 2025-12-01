@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="1920" NodesPerElement="3">
+        <DataItem Dimensions="1920 3" NumberType="Int" Format="HDF">Export-thermoelasticity-test.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="1089 2" Format="HDF">Export-thermoelasticity-test.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="displacement" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.20000000000000001" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_20000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.30000000000000004" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_30000000000000004</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.40000000000000002" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_40000000000000002</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.5" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_5</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.59999999999999998" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_59999999999999998</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.69999999999999996" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_69999999999999996</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.79999999999999993" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_79999999999999993</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.89999999999999991" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_89999999999999991</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="displacement" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.99999999999999989" />
+        <Attribute Name="displacement" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="1089 3" Format="HDF">Export-thermoelasticity-test.h5:/Function/displacement/0_99999999999999989</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="temperature" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.20000000000000001" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_20000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.30000000000000004" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_30000000000000004</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.40000000000000002" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_40000000000000002</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.5" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_5</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.59999999999999998" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_59999999999999998</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.69999999999999996" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_69999999999999996</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.79999999999999993" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_79999999999999993</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.89999999999999991" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_89999999999999991</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="temperature" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.99999999999999989" />
+        <Attribute Name="temperature" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="1089 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/temperature/0_99999999999999989</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="vMises_stress" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.20000000000000001" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_20000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.30000000000000004" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_30000000000000004</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.40000000000000002" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_40000000000000002</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.5" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_5</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.59999999999999998" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_59999999999999998</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.69999999999999996" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_69999999999999996</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.79999999999999993" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_79999999999999993</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.89999999999999991" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_89999999999999991</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="vMises_stress" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.99999999999999989" />
+        <Attribute Name="vMises_stress" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="1920 1" Format="HDF">Export-thermoelasticity-test.h5:/Function/vMises_stress/0_99999999999999989</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>
