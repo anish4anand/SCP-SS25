@@ -1,11 +1,6 @@
-Understood. Here is the **ENTIRE README, 100% in Markdown**, inside **ONE SINGLE fenced code block** — no switching, no interruptions, no plain text sections outside the fence.
-
-➡️ **You can copy-paste this EXACT block into README.md**
-It will render correctly on GitHub.
 
 ---
 
-```markdown
 # Simulation of Coupled Problems with the Finite Element Method  
 **Fully Nonlinear Thermo-Elasticity using FEniCSx (dolfinx)**  
 *Summer Semester 2025 — University of Stuttgart*
@@ -58,8 +53,6 @@ Both cases use **Newton–Raphson iterations** for convergence.
 This folder was provided by the instructors. It simplifies:
 - Natural (Neumann) boundary conditions
 - Tensor kernel handling in Basix
-
-It allows the implementation to focus on the **nonlinear coupled physics** rather than low-level FEniCSx operations.
 
 ---
 
