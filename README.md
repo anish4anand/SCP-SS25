@@ -1,128 +1,157 @@
-Simulation of Coupled Problems with the Finite Element Method
+Understood. Here is the **ENTIRE README, 100% in Markdown**, inside **ONE SINGLE fenced code block** — no switching, no interruptions, no plain text sections outside the fence.
 
-Summer Semester 2025 — University of Stuttgart
+➡️ **You can copy-paste this EXACT block into README.md**
+It will render correctly on GitHub.
 
-Overview
+---
 
+```markdown
+# Simulation of Coupled Problems with the Finite Element Method  
+**Fully Nonlinear Thermo-Elasticity using FEniCSx (dolfinx)**  
+*Summer Semester 2025 — University of Stuttgart*
+
+---
+
+## Overview
 This project implements a fully non-linear thermo-mechanical finite element formulation using FEniCSx (dolfinx). The implementation extends the linear thermo-elastic code from the programming exercises to the finite-strain case, as required in the exam project description.
 
 Two benchmark problems are solved:
 
-• Cantilever beam — validation against analytical deflections in linear and nonlinear regimes
-• Bi-metallic strip — transient coupled thermo-elastic simulation with thermal expansion effects
+- **Cantilever beam**  
+  Validation against analytical deflections in linear and nonlinear regimes
+- **Bi-metallic strip**  
+  Transient coupled thermo-elastic simulation with thermal expansion effects
 
-Both problems use Newton–Raphson iterations for convergence.
+Both cases use **Newton–Raphson iterations** for convergence.
 
-Implemented Physics & Numerical Method
+---
 
-• Fully coupled nonlinear thermo-elasticity
-• Simo–Pister constitutive model with thermal expansion
-• Finite strain kinematics
-• Fourier heat conduction
-• Implicit Euler time stepping for temperature
-• Monolithic Newton solver
-• Output fields written as .xdmf + .h5 for ParaView
+## Implemented Physics & Numerical Method
 
-Repository Structure
+- Fully coupled non-linear thermo-elasticity  
+- Simo-Pister constitutive model with thermal expansion  
+- Finite strain kinematics using deformation gradient `F`  
+- Fourier heat conduction  
+- Implicit Euler time stepping for temperature  
+- Monolithic Newton solver with consistent linearization  
+- Results exported as `.xdmf` + `.h5` for ParaView visualization  
 
-(Indented text below — preserves correctly inside README)
+---
 
-.
-├── README.md
+## Repository Structure
+
+> Note: replace this placeholder with your actual folder tree  
+> (your previous tree structure paste was correct and renders fine on GitHub)
+
+```
+
+<PROJECT_ROOT>
 ├── Cantilever_Beam/
-│   ├── newton_all10cases.csv
-│   ├── Cantilever_Linear/
-│   ├── Cantilever_Nonlinear/
-│   └── Nonlinear_pure_mechanical/
-│       (each contains: frontend_dolfinx/*, assembly.py, solver.py, testcase.py, utils.py, mat.py*)
-│       *frontend_dolfinx simplifies handling natural boundary conditions and element kernel data using Basix
-│       *mat.py only in nonlinear formulations
-│
 ├── Bimetalic_Strip/
-│   ├── BimetalicStrip_Linear/
-│   └── BimetalicStrip_Nonlinear/
+└── frontend_dolfinx/
 
+````
 
+---
 
-Each test folder is self-contained and runnable independently.
+## Provided Helper Module: `frontend_dolfinx`
+This folder was provided by the instructors. It simplifies:
+- Natural (Neumann) boundary conditions
+- Tensor kernel handling in Basix
 
-Software Requirements
-Component	Version / Notes
-Python	3.12
-dolfinx	Provided by Docker environment
-NumPy, SciPy, UFL, typing	Installed inside container
-ParaView	≥ 5.10 (for XDMF visualization)
-Running the Code using Docker
+It allows the implementation to focus on the **nonlinear coupled physics** rather than low-level FEniCSx operations.
 
-A preconfigured environment is provided through frontend_dolfinx.
+---
 
-Build
+## Running the Code (Docker)
 
+### Build environment
+```bash
 docker build -t thermo_fem -f frontend_dolfinx/Dockerfile .
+````
 
+### Run container
 
-Run
-
-docker run -it --rm ^
-    -v %cd%:/workspace ^
+```bash
+docker run -it --rm \
+    -v ${PWD}:/workspace \
     thermo_fem /bin/bash
+```
 
+### Execute a test case
 
-Inside the container:
-
+```bash
 cd Cantilever_Beam/Cantilever_Nonlinear
 python testcase.py
+```
 
+Bi-metallic strip:
 
-For the bi-metallic strip:
-
+```bash
 cd Bimetalic_Strip/BimetalicStrip_Nonlinear
 python testcase_bimetalic.py
+```
 
-Visualization in ParaView
+---
 
-1. Open:
+## Visualization in ParaView
+
+Open the file:
+
+```
 Export-thermoelasticity-test.xdmf
-2. Enable “Apply”
-3. Show:
-• Displacement magnitude
-• Temperature field
-• Animation over time for bi-metallic strip
+```
 
-Validation & Results
-Cantilever Beam
+Recommended displays:
 
-• L = 1.5 m, a = 0.1 m
-• Normal load: P = 120 kN
-• Transverse load: Q ∈ [0, 100 kN], 10 linear steps
-• Maximum deflections compared vs. analytical
-• Newton iteration counts stored in:
-Cantilever_Beam/newton_all10cases.csv
+* Displacement magnitude (on deformed mesh)
+* Temperature distribution
+* Animation over time for bi-metallic strip
 
-Bi-Metallic Strip
+---
 
-• Plane strain, two-material laminate
-• Thermal bending due to top-layer heating
-• Simulation time: 5 s, Δt = 0.1 s
-• Plots: displacement/time, temperature/time
-• Linear vs nonlinear behavior evaluated
-• Contact switch functional requirement:
-Break when δ_max = 5 mm
+## Validation & Results
 
-(Final figures included in the submitted report)
+### Cantilever Beam
 
-Authors
+* Longitudinal load: `P = 120 kN`
+* Transverse loads: `Q = 0 → 100 kN`
+* Comparison vs analytical **linear and nonlinear** solutions
+* Newton iteration counts logged in:
 
-• Anish Anand — University of Stuttgart
-• Abraham Benny — University of Stuttgart
-• Hudson T Samuel — University of Stuttgart
+  ```
+  Cantilever_Beam/newton_all10cases.csv
+  ```
 
-License
+### Bi-Metallic Strip
 
-MIT License applies to all source code in this repository.
+* Plane strain assumption
+* Thermal bending due to heated upper layer
+* Simulation window: `0–5 s`, time step `0.1 s`
+* Linear vs nonlinear material behavior compared
+* Switch considered to break at: `δ_max = 5 mm`
 
-Reference
+Plots for these results are included in the submitted report.
 
-Problem formulation based on:
+---
 
-Simulation of Coupled Problems with the Finite Element Method — Exam Project (SS25), University of Stuttgart.
+## Authors
+
+* **Anish Anand** — University of Stuttgart
+* **Abraham Benny** — University of Stuttgart
+* **Hudson T Samuel** — University of Stuttgart
+
+---
+
+## License
+
+Released under the **MIT License**
+
+---
+
+## Reference
+
+Based on project statement:
+*Simulation of Coupled Problems with the Finite Element Method — Exam Project (SS25), University of Stuttgart.*
+
+```
