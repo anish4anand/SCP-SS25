@@ -31,24 +31,6 @@ Both cases use **Newton–Raphson iterations** for convergence.
 - Monolithic Newton solver with consistent linearization  
 - Results exported as `.xdmf` + `.h5` for ParaView visualization  
 
----
-
-## Repository Structure
-
-> Note: replace this placeholder with your actual folder tree  
-> (your previous tree structure paste was correct and renders fine on GitHub)
-
-```
-
-<PROJECT_ROOT>
-├── Cantilever_Beam/
-├── Bimetalic_Strip/
-└── frontend_dolfinx/
-
-````
-
----
-
 ## Provided Helper Module: `frontend_dolfinx`
 This folder was provided by the instructors. It simplifies:
 - Natural (Neumann) boundary conditions
